@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>헤나서가 — 나만의 서재</title>
+  <style>
+    :root {
+      --bg: #F9FAFB;
+      --white: #FFFFFF;
+      --g100: #F3F4F6;
+      --g200: #E5E7EB;
+      --g300: #D1D5DB;
+      --g400: #9CA3AF;
+      --g500: #6B7280;
+      --g600: #4B5563;
+      --g700: #374151;
+      --g900: #111827;
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-light: #EEF2FF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--g900);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--g200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo { font-size: 18px; font-weight: 800; color: var(--indigo); letter-spacing: -0.5px; }
+    .logo em { color: var(--g900); font-style: normal; }
+    .nav-tabs { display: flex; gap: 2px; }
+    .nav-tab {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--g500);
+      transition: all .15s;
+    }
+    .nav-tab:hover { background: var(--g100); color: var(--g900); }
+    .nav-tab.on { background: var(--g900); color: white; }
+    .nav-user { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--g600); }
+    .av {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+
+    /* ── Layout ── */
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+    .pg { display: none; }
+    .pg.on { display: block; }
+    .pg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .pg-title { font-size: 22px; font-weight: 700; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      background: var(--g900); color: white;
+      border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: background .15s;
+    }
+    .btn:hover { background: var(--g700); }
+
+    /* ── Filter bar ── */
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    }
+    .ftabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ftab {
+      padding: 6px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--g200);
+      background: white; color: var(--g500); transition: all .15s;
+    }
+    .ftab:hover { border-color: var(--g400); color: var(--g700); }
+    .ftab.on { background: var(--g900); color: white; border-color: var(--g900); }
+    .ftab .n { margin-left: 4px; font-size: 12px; opacity: .6; }
+    .ctrls { display: flex; align-items: center; gap: 8px; }
+    .srch { position: relative; }
+    .srch-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--g400); pointer-events: none; }
+    .srch input {
+      padding: 7px 10px 7px 30px; border: 1px solid var(--g200);
+      border-radius: 12px; font-size: 13px; background: white;
+      color: var(--g900); width: 150px; outline: none;
+    }
+    .srch input:focus { border-color: var(--g900); }
+    .vtog { display: flex; border: 1px solid var(--g200); border-radius: 12px; overflow: hidden; background: white; }
+    .vbtn {
+      padding: 7px 9px; border: none; background: none;
+      cursor: pointer; color: var(--g400); transition: all .15s; display: flex; align-items: center;
+    }
+    .vbtn:hover { color: var(--g600); }
+    .vbtn.on { background: var(--g900); color: white; }
+
+    /* ── Badges ── */
+    .bdg {
+      display: inline-flex; align-items: center;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .bdg-reading { background: #DBEAFE; color: #1D4ED8; }
+    .bdg-want    { background: #FEF3C7; color: #B45309; }
+    .bdg-done    { background: #D1FAE5; color: #047857; }
+    .bdg-stopped { background: var(--g100); color: var(--g600); }
+    .bdg-store   { background: var(--indigo-light); color: var(--indigo); }
+
+    /* ── Stars ── */
+    .stars { display: flex; gap: 1px; }
+    .stars span { font-size: 12px; }
+    .s-on { color: #F59E0B; }
+    .s-off { color: var(--g200); }
+
+    /* ── Book cover ── */
+    .cov {
+      border-radius: 7px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: rgba(255,255,255,.9);
+      text-align: center; line-height: 1.3; padding: 6px;
+      overflow: hidden;
+    }
+
+    /* ── List view ── */
+    .blist { display: flex; flex-direction: column; gap: 8px; }
+    .brow {
+      display: flex; align-items: center; gap: 16px;
+      background: white; border: 1px solid var(--g100);
+      border-radius: 16px; padding: 16px;
+      cursor: pointer; transition: all .15s;
+    }
+    .brow:hover { border-color: var(--g300); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .binfo { flex: 1; min-width: 0; }
+    .btitle {
+      font-size: 15px; font-weight: 600; color: var(--g900);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: color .15s;
+    }
+    .brow:hover .btitle { color: var(--indigo); }
+    .bmeta { font-size: 13px; color: var(--g500); margin-top: 2px; }
+    .boneliner { font-size: 12px; color: var(--g400); margin-top: 4px; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bcompleted { font-size: 12px; color: var(--g400); margin-top: 2px; }
+    .bright { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+
+    /* ── Grid view ── */
+    .bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+    .bcard { cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+    .bcard .cov { width: 100%; aspect-ratio: 2/3; border-radius: 10px; transition: transform .2s; }
+    .bcard:hover .cov { transform: scale(1.03); }
+    .bcard-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .15s; }
+    .bcard:hover .bcard-title { color: var(--indigo); }
+    .bcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 4px; }
+
+    /* ── Empty state ── */
+    .empty { text-align: center; padding: 80px 0; color: var(--g400); }
+    .empty p:first-child { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+    .empty p:last-child { font-size: 13px; }
+
+    /* ── Modal ── */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.5);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.on { display: flex; }
+    .modal {
+      background: white; border-radius: 22px; padding: 28px;
+      max-width: 460px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative;
+    }
+    .modal-x {
+      position: absolute; top: 14px; right: 14px;
+      background: var(--g100); border: none; border-radius: 50%;
+      width: 28px; height: 28px; cursor: pointer; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; color: var(--g500);
+    }
+    .modal-x:hover { background: var(--g200); }
+    .modal-head { display: flex; gap: 16px; margin-bottom: 20px; }
+    .modal-ttl { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .modal-meta { font-size: 13px; color: var(--g500); }
+    .modal-badges { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .modal-sec { margin-top: 18px; }
+    .modal-sec-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--g400); margin-bottom: 8px; }
+    .modal-rev {
+      font-size: 14px; color: var(--g700);
+      background: var(--bg); border-radius: 12px; padding: 14px; line-height: 1.65;
+    }
+    .modal-desc { font-size: 13px; color: var(--g600); line-height: 1.7; }
+    .modal-ai {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 11px 16px;
+      background: linear-gradient(135deg, var(--indigo), #7C3AED);
+      color: white; border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 20px;
+    }
+    .modal-ai:hover { opacity: .9; }
+
+    /* ── Club page ── */
+    .clubs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+    .club-card { background: white; border: 1px solid var(--g200); border-radius: 20px; padding: 24px; }
+    .club-nm { font-size: 17px; font-weight: 700; }
+    .club-desc { font-size: 13px; color: var(--g500); margin-top: 4px; }
+    .club-book {
+      display: flex; gap: 12px; background: var(--bg);
+      border-radius: 12px; padding: 12px; margin: 16px 0;
+      align-items: center;
+    }
+    .club-book-none { font-size: 13px; color: var(--g400); text-align: center; padding: 12px; background: var(--bg); border-radius: 12px; margin: 16px 0; }
+    .meet-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .meet-chip {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; color: var(--g600);
+      background: var(--bg); padding: 5px 10px; border-radius: 8px;
+    }
+    .prog-wrap { background: var(--g100); border-radius: 999px; height: 6px; overflow: hidden; margin: 8px 0 4px; }
+    .prog-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--indigo), #7C3AED); }
+    .prog-lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--g400); }
+    .members { margin-top: 14px; border-top: 1px solid var(--g100); padding-top: 14px; }
+    .members-hd { font-size: 12px; font-weight: 600; color: var(--g500); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .member-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mchip {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--bg); border-radius: 999px;
+      padding: 4px 10px 4px 5px; font-size: 12px; color: var(--g700);
+    }
+    .av-sm { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: white; flex-shrink: 0; }
+
+    /* ── Stats page ── */
+    .stat-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .scard { background: white; border: 1px solid var(--g200); border-radius: 16px; padding: 20px; }
+    .scard.dark { background: var(--g900); border-color: var(--g900); }
+    .scard .lbl { font-size: 13px; color: var(--g500); margin-bottom: 8px; }
+    .scard.dark .lbl { color: rgba(255,255,255,.55); }
+    .scard .val { font-size: 34px; font-weight: 800; color: var(--g900); }
+    .scard.dark .val { color: white; }
+    .scard .unit { font-size: 14px; font-weight: 400; color: var(--g500); margin-left: 2px; }
+    .scard.dark .unit { color: rgba(255,255,255,.45); }
+
+    .chart-box { background: white; border: 1px solid var(--g200); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+    .chart-ttl { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+    .barchart {
+      display: flex; align-items: flex-end; gap: 8px;
+      height: 130px; padding-bottom: 0;
+    }
+    .bcol {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end; gap: 4px;
+    }
+    .bar {
+      width: 100%; border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, var(--indigo), #7C3AED);
+      min-height: 3px;
+    }
+    .bar.empty-bar { background: var(--g100); }
+    .blbl { font-size: 11px; color: var(--g400); }
+    .bcnt { font-size: 11px; font-weight: 600; color: var(--g600); min-height: 16px; }
+
+    .breakdown { background: white; border: 1px solid var(--g200); border-radius: 16px; padding: 24px; }
+    .breakdown-ttl { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+    .bdrow { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .bdlbl { font-size: 13px; color: var(--g700); width: 80px; }
+    .bdbar-wrap { flex: 1; background: var(--g100); border-radius: 999px; height: 8px; overflow: hidden; }
+    .bdbar { height: 100%; border-radius: 999px; }
+    .bdcnt { font-size: 13px; font-weight: 600; color: var(--g900); width: 20px; text-align: right; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .nav-inner { padding: 0 16px; }
+      main { padding: 20px 16px; }
+      .nav-user span { display: none; }
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .ctrls { width: 100%; justify-content: space-between; }
+      .srch input { flex: 1; width: auto; }
+      .clubs-grid { grid-template-columns: 1fr; }
+      .stat-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">헤나<em>서가</em></div>
+    <div class="nav-tabs">
+      <button class="nav-tab on" data-pg="library" onclick="goPage('library',this)">내 서재</button>
+      <button class="nav-tab"    data-pg="club"    onclick="goPage('club',this)">독서모임</button>
+      <button class="nav-tab"    data-pg="stats"   onclick="goPage('stats',this)">통계</button>
+    </div>
+    <div class="nav-user">
+      <div class="av" style="background:#4F46E5">김</div>
+      <span>김현아</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ── 서재 ── -->
+  <div id="pg-library" class="pg on">
+    <div class="pg-head">
+      <h1 class="pg-title">내 서재</h1>
+      <button class="btn" onclick="alert('책 추가 기능은 로그인 후 사용할 수 있어요!')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        책 추가
+      </button>
+    </div>
+    <div class="filter-bar">
+      <div class="ftabs" id="ftabs"></div>
+      <div class="ctrls">
+        <div class="srch">
+          <svg class="srch-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="qinput" placeholder="검색..." oninput="renderBooks()">
+        </div>
+        <div class="vtog">
+          <button class="vbtn on" id="vlist" onclick="setView('list')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="0.5" fill="currentColor"/><circle cx="3" cy="12" r="0.5" fill="currentColor"/><circle cx="3" cy="18" r="0.5" fill="currentColor"/></svg>
+          </button>
+          <button class="vbtn" id="vgrid" onclick="setView('grid')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="bcontainer"></div>
+  </div>
+
+  <!-- ── 독서모임 ── -->
+  <div id="pg-club" class="pg">
+    <div class="pg-head">
+      <h1 class="pg-title">독서모임</h1>
+      <button class="btn" onclick="alert('모임 생성은 로그인 후 사용할 수 있어요!')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        모임 만들기
+      </button>
+    </div>
+    <div class="clubs-grid" id="ccontainer"></div>
+  </div>
+
+  <!-- ── 통계 ── -->
+  <div id="pg-stats" class="pg">
+    <div class="pg-head"><h1 class="pg-title">독서 통계</h1></div>
+    <div id="scontainer"></div>
+  </div>
+</main>
+
+<!-- ── 도서 상세 모달 ── -->
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="modal" id="minner"></div>
+</div>
+
+<script>
+// ── 데이터 ──────────────────────────────────────────────
+const BOOKS = [
+  { id:'b1', title:'채식주의자',    author:'한강',   publisher:'창비',       pubDate:'2007', desc:'2004년 이상문학상 수상 단편을 포함한 세 편의 연작 소설. 한 여자가 꿈을 꾼 뒤 고기를 거부하면서 시작되는 이야기를 담고 있다.' },
+  { id:'b2', title:'소년이 온다',   author:'한강',   publisher:'창비',       pubDate:'2014', desc:'1980년 5월 광주를 배경으로 한 소설. 살아남은 자들이 짊어진 무게와 죄책감, 그리고 슬픔을 이야기한다.' },
+  { id:'b3', title:'불편한 편의점', author:'김호연', publisher:'나무옆의자', pubDate:'2021', desc:'기억을 잃은 노숙인 독고가 편의점에서 일하며 만나는 사람들의 이야기. 따뜻한 시선으로 그린 힐링 소설.' },
+  { id:'b4', title:'82년생 김지영', author:'조남주', publisher:'민음사',     pubDate:'2016', desc:'1982년생 평범한 한국 여성 김지영의 삶을 통해 한국 사회의 성차별 구조를 조명한 소설.' },
+  { id:'b5', title:'아몬드',        author:'손원평', publisher:'창비',       pubDate:'2017', desc:'감정을 느끼지 못하는 소년 윤재의 성장 이야기. 사랑과 공감에 대한 따뜻한 소설.' },
+  { id:'b6', title:'파친코',        author:'이민진', publisher:'인플루엔셜', pubDate:'2022', desc:'일제강점기부터 현대까지 4대에 걸친 재일 한국인 가족의 역사를 그린 대서사시.' },
+  { id:'b7', title:'완전한 행복',   author:'정유정', publisher:'은행나무',   pubDate:'2021', desc:'행복을 추구하는 두 여자의 이야기. 정유정 특유의 스릴러적 긴장감이 살아있는 심리 소설.' },
+  { id:'b8', title:'작별인사',      author:'김영하', publisher:'복복서가',   pubDate:'2022', desc:'AI와 인간이 공존하는 근미래를 배경으로 한 소설. 인간다움이란 무엇인가를 묻는다.' },
+]
+
+const UBS = [
+  { id:'u1', bid:'b1', status:'reading', store:'알라딘',  done:null,         rev:{ rating:4, one:'읽는 내내 불편하면서도 눈을 뗄 수 없었다', body:'' } },
+  { id:'u2', bid:'b2', status:'done',    store:'교보문고', done:'2026-04-15', rev:{ rating:5, one:'읽는 내내 마음이 무거웠지만, 반드시 읽어야 할 책', body:'한강의 문장은 언제나 독자를 그 자리에 붙잡아 둔다. 1980년 광주를 이렇게 섬세하게 다룬 소설은 처음이었다.' } },
+  { id:'u3', bid:'b3', status:'want',    store:'YES24',   done:null,         rev:null },
+  { id:'u4', bid:'b4', status:'stopped', store:null,       done:null,         rev:{ rating:3, one:'중요한 이야기지만 나에게는 좀 힘들었다', body:'' } },
+  { id:'u5', bid:'b5', status:'want',    store:null,       done:null,         rev:null },
+  { id:'u6', bid:'b6', status:'want',    store:'YES24',   done:null,         rev:null },
+  { id:'u7', bid:'b7', status:'done',    store:'교보문고', done:'2026-03-28', rev:{ rating:4, one:'정유정 특유의 흡입력이 이번에도 유감없이 발휘됨', body:'' } },
+  { id:'u8', bid:'b8', status:'reading', store:'알라딘',  done:null,         rev:null },
+]
+
+const CLUBS = [
+  {
+    name:'북클럽 강남', desc:'강남에서 매달 만나는 소규모 독서모임입니다. 한국 소설 위주로 읽어요.',
+    bookId:'b2', date:'2026-05-31', loc:'강남 스타벅스 3층',
+    members:[
+      {n:'김현아',c:'#4F46E5',s:'done',    r:5},
+      {n:'이서연',c:'#10B981',s:'reading', r:null},
+      {n:'박지훈',c:'#F59E0B',s:'done',    r:4},
+      {n:'최민준',c:'#8B5CF6',s:'want',    r:null},
+      {n:'정다은',c:'#059669',s:'done',    r:5},
+      {n:'한유진',c:'#DC2626',s:'reading', r:null},
+      {n:'오태석',c:'#7C3AED',s:'done',    r:3},
+      {n:'신예원',c:'#0891B2',s:'want',    r:null},
+    ],
+  },
+  {
+    name:'독서모임 홍대', desc:'홍대 근처에서 격주로 만나는 독서모임. 장르 소설과 에세이를 주로 읽어요.',
+    bookId:null, date:null, loc:null,
+    members:[
+      {n:'김현아',c:'#4F46E5',s:null,r:null},
+      {n:'윤성민',c:'#2563EB',s:null,r:null},
+      {n:'강지수',c:'#D97706',s:null,r:null},
+      {n:'임현우',c:'#065F46',s:null,r:null},
+      {n:'배소희',c:'#B91C1C',s:null,r:null},
+    ],
+  },
+]
+
+// ── 헬퍼 ────────────────────────────────────────────────
+const getBook = id => BOOKS.find(b => b.id === id)
+
+const COV_COLORS = [
+  ['#1e3a5f','#2d5986'],['#1a3a2a','#2d6b4a'],['#3d1a3d','#6b2d6b'],
+  ['#3d2a1a','#6b4a2d'],['#1a2a3d','#2d4a6b'],['#3a1a1a','#6b2d2d'],
+  ['#1a3a3d','#2d6b6b'],['#2a3a1a','#4a6b2d'],
+]
+function covStyle(title, w, h) {
+  const [c1,c2] = COV_COLORS[title.charCodeAt(0) % COV_COLORS.length]
+  const dim = h ? `width:${w};height:${h};` : `width:${w};aspect-ratio:2/3;`
+  return `background:linear-gradient(160deg,${c1},${c2});${dim}`
+}
+
+function makeCov(title, size) {
+  const short = title.length > 5 ? title.slice(0,5)+'.' : title
+  let style
+  if (size === 'sm')   style = covStyle(title, '48px', '64px')
+  else if (size === 'md')   style = covStyle(title, '80px', '112px')
+  else                      style = covStyle(title, '100%', null)
+  return `<div class="cov" style="${style}">${short}</div>`
+}
+
+function bdg(status) {
+  const m = { reading:['읽는 중','bdg-reading'], want:['읽고 싶음','bdg-want'], done:['읽음','bdg-done'], stopped:['중단','bdg-stopped'] }
+  const [l,c] = m[status] || ['','']
+  return `<span class="bdg ${c}">${l}</span>`
+}
+
+function starHtml(r) {
+  if (!r) return ''
+  let s = '<div class="stars">'
+  for (let i = 1; i <= 5; i++) s += `<span class="${i<=r?'s-on':'s-off'}">★</span>`
+  return s + '</div>'
+}
+
+// ── 서재 ────────────────────────────────────────────────
+let curFilter = 'all', curView = 'list'
+
+function renderFTabs() {
+  const cnt = { all: UBS.length }
+  UBS.forEach(u => { cnt[u.status] = (cnt[u.status]||0)+1 })
+  const defs = [['all','전체'],['want','읽고 싶음'],['reading','읽는 중'],['done','읽음'],['stopped','중단']]
+  document.getElementById('ftabs').innerHTML = defs.map(([v,l]) =>
+    `<button class="ftab${curFilter===v?' on':''}" onclick="setFilter('${v}')">${l}<span class="n">${cnt[v]||0}</span></button>`
+  ).join('')
+}
+
+function renderBooks() {
+  const q = document.getElementById('qinput').value.toLowerCase()
+  const list = UBS.filter(u => {
+    const b = getBook(u.bid)
+    if (curFilter !== 'all' && u.status !== curFilter) return false
+    if (q && !b.title.includes(q) && !b.author.includes(q)) return false
+    return true
+  })
+  const el = document.getElementById('bcontainer')
+  if (!list.length) { el.innerHTML = '<div class="empty"><p>책이 없어요</p><p>상단의 \'책 추가\' 버튼으로 서재를 채워보세요</p></div>'; return }
+
+  if (curView === 'list') {
+    el.innerHTML = `<div class="blist">${list.map(u => {
+      const b = getBook(u.bid)
+      return `<div class="brow" onclick="openBook('${u.id}')">
+        ${makeCov(b.title,'sm')}
+        <div class="binfo">
+          <div class="btitle">${b.title}</div>
+          <div class="bmeta">${b.author} · ${b.publisher}</div>
+          ${u.rev?.one ? `<div class="boneliner">"${u.rev.one}"</div>` : ''}
+          ${u.status==='done'&&u.done ? `<div class="bcompleted">완독 ${u.done}</div>` : ''}
+        </div>
+        <div class="bright">
+          ${bdg(u.status)}
+          ${starHtml(u.rev?.rating)}
+          ${u.store ? `<span class="bdg bdg-store">${u.store}</span>` : ''}
+        </div>
+      </div>`
+    }).join('')}</div>`
+  } else {
+    el.innerHTML = `<div class="bgrid">${list.map(u => {
+      const b = getBook(u.bid)
+      return `<div class="bcard" onclick="openBook('${u.id}')">
+        ${makeCov(b.title,'grid')}
+        <div>
+          <div class="bcard-title">${b.title}</div>
+          <div class="bcard-foot">${bdg(u.status)}${starHtml(u.rev?.rating)}</div>
+        </div>
+      </div>`
+    }).join('')}</div>`
+  }
+}
+
+function setFilter(f) { curFilter = f; renderFTabs(); renderBooks() }
+function setView(v) {
+  curView = v
+  document.getElementById('vlist').classList.toggle('on', v==='list')
+  document.getElementById('vgrid').classList.toggle('on', v==='grid')
+  renderBooks()
+}
+
+// ── 도서 상세 ────────────────────────────────────────────
+function openBook(uid) {
+  const u = UBS.find(x => x.id === uid)
+  const b = getBook(u.bid)
+  document.getElementById('minner').innerHTML = `
+    <button class="modal-x" onclick="closeOverlay()">✕</button>
+    <div class="modal-head">
+      ${makeCov(b.title,'md')}
+      <div>
+        <div class="modal-ttl">${b.title}</div>
+        <div class="modal-meta">${b.author} · ${b.publisher} · ${b.pubDate}</div>
+        <div class="modal-badges">
+          ${bdg(u.status)}
+          ${u.store ? `<span class="bdg bdg-store">${u.store}</span>` : ''}
+        </div>
+        ${u.rev?.rating ? `<div style="margin-top:8px">${starHtml(u.rev.rating)}</div>` : ''}
+      </div>
+    </div>
+    ${u.rev?.one || u.rev?.body ? `
+    <div class="modal-sec">
+      <div class="modal-sec-lbl">내 리뷰</div>
+      <div class="modal-rev">
+        ${u.rev.one ? `<p style="font-weight:600;margin-bottom:${u.rev.body?'8px':'0'}">"${u.rev.one}"</p>` : ''}
+        ${u.rev.body ? `<p style="color:#4B5563">${u.rev.body}</p>` : ''}
+      </div>
+    </div>` : ''}
+    <div class="modal-sec">
+      <div class="modal-sec-lbl">책 소개</div>
+      <div class="modal-desc">${b.desc}</div>
+    </div>
+    <button class="modal-ai" onclick="alert('AI 리뷰 기능은 Anthropic API 연결 후 사용할 수 있어요!')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      AI로 리뷰 작성 도움받기
+    </button>
+  `
+  document.getElementById('overlay').classList.add('on')
+}
+function closeOverlay(e) { if (!e || e.target.id==='overlay') document.getElementById('overlay').classList.remove('on') }
+
+// ── 독서모임 ─────────────────────────────────────────────
+function renderClubs() {
+  document.getElementById('ccontainer').innerHTML = CLUBS.map(c => {
+    const bk = c.bookId ? getBook(c.bookId) : null
+    const done = c.members.filter(m => m.s==='done').length
+    const pct = Math.round(done/c.members.length*100)
+    return `<div class="club-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+        <div>
+          <div class="club-nm">${c.name}</div>
+          <div class="club-desc">${c.desc}</div>
+        </div>
+        <span class="bdg bdg-want" style="flex-shrink:0">${c.members.length}명</span>
+      </div>
+
+      ${bk
+        ? `<div class="club-book">${makeCov(bk.title,'sm')}<div>
+            <div style="font-size:11px;color:#9CA3AF;margin-bottom:4px">이달의 책</div>
+            <div style="font-size:15px;font-weight:700">${bk.title}</div>
+            <div style="font-size:13px;color:#6B7280">${bk.author} · ${bk.publisher}</div>
+           </div></div>`
+        : `<div class="club-book-none">아직 이달의 책이 없어요</div>`}
+
+      ${c.date ? `<div class="meet-chips">
+        <div class="meet-chip">📅 ${c.date}</div>
+        <div class="meet-chip">📍 ${c.loc}</div>
+      </div>` : ''}
+
+      ${bk ? `<div>
+        <div style="font-size:12px;color:#6B7280;display:flex;justify-content:space-between">
+          <span>완독 현황</span><span>${done}/${c.members.length}명 완독</span>
+        </div>
+        <div class="prog-wrap"><div class="prog-bar" style="width:${pct}%"></div></div>
+        <div class="prog-lbl"><span>0%</span><span>${pct}%</span><span>100%</span></div>
+      </div>` : ''}
+
+      <div class="members">
+        <div class="members-hd"><span>멤버</span></div>
+        <div class="member-chips">
+          ${c.members.map(m => `<div class="mchip">
+            <div class="av-sm" style="background:${m.c}">${m.n[0]}</div>
+            ${m.n}
+            ${m.s ? bdg(m.s) : ''}
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`
+  }).join('')
+}
+
+// ── 통계 ─────────────────────────────────────────────────
+function renderStats() {
+  const total   = UBS.length
+  const done    = UBS.filter(u => u.status==='done').length
+  const reading = UBS.filter(u => u.status==='reading').length
+  const want    = UBS.filter(u => u.status==='want').length
+  const stopped = UBS.filter(u => u.status==='stopped').length
+  const rated   = UBS.filter(u => u.rev?.rating)
+  const avg     = rated.length ? (rated.reduce((s,u)=>s+u.rev.rating,0)/rated.length).toFixed(1) : '—'
+
+  const monthly = [
+    {l:'12월',v:1},{l:'1월',v:2},{l:'2월',v:1},{l:'3월',v:2},{l:'4월',v:2},{l:'5월',v:0}
+  ]
+  const mx = Math.max(...monthly.map(d=>d.v), 1)
+  const MAX_H = 100
+
+  document.getElementById('scontainer').innerHTML = `
+    <div class="stat-cards">
+      <div class="scard dark"><div class="lbl">총 서재</div><div class="val">${total}<span class="unit">권</span></div></div>
+      <div class="scard"><div class="lbl">완독</div><div class="val">${done}<span class="unit">권</span></div></div>
+      <div class="scard"><div class="lbl">읽는 중</div><div class="val">${reading}<span class="unit">권</span></div></div>
+      <div class="scard"><div class="lbl">평균 별점</div><div class="val">${avg}<span class="unit">${rated.length?'점':''}</span></div></div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-ttl">월별 완독 권수</div>
+      <div class="barchart">
+        ${monthly.map(d => {
+          const h = d.v ? Math.max(d.v/mx*MAX_H, 8) : 0
+          return `<div class="bcol">
+            <div class="bcnt">${d.v||''}</div>
+            <div class="bar${d.v?'':' empty-bar'}" style="height:${h||3}px"></div>
+            <div class="blbl">${d.l}</div>
+          </div>`
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <div class="breakdown-ttl">상태별 현황</div>
+      ${[
+        {l:'읽고 싶음',v:want,   color:'#F59E0B'},
+        {l:'읽는 중',  v:reading,color:'#3B82F6'},
+        {l:'읽음',     v:done,   color:'#10B981'},
+        {l:'중단',     v:stopped,color:'#6B7280'},
+      ].map(({l,v,color}) => `
+        <div class="bdrow">
+          <div class="bdlbl">${l}</div>
+          <div class="bdbar-wrap"><div class="bdbar" style="width:${total?(v/total*100).toFixed(1):0}%;background:${color}"></div></div>
+          <div class="bdcnt">${v}</div>
+        </div>`
+      ).join('')}
+    </div>
+  `
+}
+
+// ── 페이지 전환 ──────────────────────────────────────────
+function goPage(name, btn) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'))
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('on'))
+  document.getElementById('pg-' + name).classList.add('on')
+  btn.classList.add('on')
+}
+
+// ── 초기화 ───────────────────────────────────────────────
+renderFTabs(); renderBooks(); renderClubs(); renderStats()
+</script>
+</body>
+</html>
