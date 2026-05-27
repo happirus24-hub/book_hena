@@ -1,0 +1,106 @@
+<svg width="1280" height="900" viewBox="0 0 1280 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1280" height="900" fill="#F4F6F8"/>
+
+  <!-- Nav Bar -->
+  <rect width="1280" height="60" fill="#1A1A1A"/>
+  <rect x="40" y="18" width="28" height="28" rx="6" fill="#FFFFFF" opacity="0.2"/>
+  <text x="78" y="37" font-family="sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">헤나서가</text>
+  <text x="548" y="37" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600">서재</text>
+  <text x="604" y="37" font-family="sans-serif" font-size="14" fill="#888888">독서모임</text>
+  <text x="700" y="37" font-family="sans-serif" font-size="14" fill="#888888">통계</text>
+  <circle cx="1220" cy="30" r="18" fill="#444444"/>
+  <text x="1192" y="54" font-family="sans-serif" font-size="11" fill="#888888">김현아</text>
+
+  <!-- Page Header -->
+  <text x="40" y="104" font-family="sans-serif" font-size="24" font-weight="700" fill="#1A1A1A">내 서재</text>
+  <rect x="1130" y="80" width="120" height="40" rx="8" fill="#1A1A1A"/>
+  <text x="1190" y="105" font-family="sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="500">+ 책 추가</text>
+
+  <!-- Filter Tabs -->
+  <rect x="40" y="120" width="88" height="36" rx="18" fill="#1A1A1A"/>
+  <text x="84" y="143" font-family="sans-serif" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="500">전체  12</text>
+  <rect x="140" y="120" width="108" height="36" rx="18" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <text x="194" y="143" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">읽고 싶음  5</text>
+  <rect x="260" y="120" width="100" height="36" rx="18" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <text x="310" y="143" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">읽는 중  3</text>
+  <rect x="372" y="120" width="80" height="36" rx="18" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <text x="412" y="143" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">읽음  4</text>
+  <rect x="464" y="120" width="80" height="36" rx="18" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <text x="504" y="143" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">중단  0</text>
+
+  <!-- Search Bar + View Toggle -->
+  <rect x="40" y="176" width="320" height="44" rx="8" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <rect x="56" y="192" width="12" height="12" rx="6" fill="none" stroke="#9A9A9A" stroke-width="1.5"/>
+  <text x="76" y="203" font-family="sans-serif" font-size="14" fill="#BBBBBB">제목, 저자로 검색...</text>
+  <!-- View toggle -->
+  <rect x="1148" y="176" width="44" height="44" rx="8" fill="#1A1A1A"/>
+  <rect x="1156" y="186" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1166" y="186" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1176" y="186" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1156" y="196" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1166" y="196" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1176" y="196" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1156" y="206" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1166" y="206" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1176" y="206" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="1200" y="176" width="44" height="44" rx="8" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <line x1="1212" y1="188" x2="1236" y2="188" stroke="#6B6B6B" stroke-width="2"/>
+  <line x1="1212" y1="198" x2="1236" y2="198" stroke="#6B6B6B" stroke-width="2"/>
+  <line x1="1212" y1="208" x2="1236" y2="208" stroke="#6B6B6B" stroke-width="2"/>
+
+  <!-- List Item 1 -->
+  <rect x="40" y="240" width="1200" height="100" rx="10" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <rect x="60" y="256" width="64" height="68" rx="4" fill="#E8E8E8"/>
+  <line x1="60" y1="256" x2="124" y2="324" stroke="#C8C8C8" stroke-width="1"/>
+  <line x1="124" y1="256" x2="60" y2="324" stroke="#C8C8C8" stroke-width="1"/>
+  <text x="144" y="278" font-family="sans-serif" font-size="16" font-weight="600" fill="#1A1A1A">채식주의자</text>
+  <text x="144" y="298" font-family="sans-serif" font-size="13" fill="#6B6B6B">한강  |  창비  |  2007</text>
+  <text x="144" y="318" font-family="sans-serif" font-size="13" fill="#9A9A9A">"읽는 내내 불편하면서도 눈을 뗄 수 없었다"</text>
+  <rect x="900" y="260" width="70" height="28" rx="14" fill="#EFF8F0" stroke="#B8E0BF" stroke-width="1"/>
+  <text x="935" y="279" font-family="sans-serif" font-size="12" fill="#2D7A3A" text-anchor="middle" font-weight="500">읽는 중</text>
+  <text x="1020" y="279" font-family="sans-serif" font-size="16" fill="#F0C040">★★★★</text>
+  <text x="1084" y="279" font-family="sans-serif" font-size="16" fill="#DDDDDD">★</text>
+  <rect x="1116" y="260" width="60" height="24" rx="4" fill="#FFF3E8" stroke="#FFD5A8" stroke-width="1"/>
+  <text x="1146" y="277" font-family="sans-serif" font-size="11" fill="#D07020" text-anchor="middle">알라딘</text>
+
+  <!-- List Item 2 -->
+  <rect x="40" y="352" width="1200" height="100" rx="10" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <rect x="60" y="368" width="64" height="68" rx="4" fill="#E8E8E8"/>
+  <line x1="60" y1="368" x2="124" y2="436" stroke="#C8C8C8" stroke-width="1"/>
+  <line x1="124" y1="368" x2="60" y2="436" stroke="#C8C8C8" stroke-width="1"/>
+  <text x="144" y="390" font-family="sans-serif" font-size="16" font-weight="600" fill="#1A1A1A">소년이 온다</text>
+  <text x="144" y="410" font-family="sans-serif" font-size="13" fill="#6B6B6B">한강  |  창비  |  2014</text>
+  <text x="144" y="430" font-family="sans-serif" font-size="13" fill="#9A9A9A">완독: 2026.04.15</text>
+  <rect x="900" y="372" width="54" height="28" rx="14" fill="#EEF2FF" stroke="#BFCCFF" stroke-width="1"/>
+  <text x="927" y="391" font-family="sans-serif" font-size="12" fill="#3344CC" text-anchor="middle" font-weight="500">읽음</text>
+  <text x="1000" y="391" font-family="sans-serif" font-size="16" fill="#F0C040">★★★★★</text>
+  <rect x="1116" y="372" width="72" height="24" rx="4" fill="#FFF3E8" stroke="#FFD5A8" stroke-width="1"/>
+  <text x="1152" y="389" font-family="sans-serif" font-size="11" fill="#D07020" text-anchor="middle">교보문고</text>
+
+  <!-- List Item 3 -->
+  <rect x="40" y="464" width="1200" height="100" rx="10" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <rect x="60" y="480" width="64" height="68" rx="4" fill="#E8E8E8"/>
+  <line x1="60" y1="480" x2="124" y2="548" stroke="#C8C8C8" stroke-width="1"/>
+  <line x1="124" y1="480" x2="60" y2="548" stroke="#C8C8C8" stroke-width="1"/>
+  <text x="144" y="502" font-family="sans-serif" font-size="16" font-weight="600" fill="#1A1A1A">불편한 편의점</text>
+  <text x="144" y="522" font-family="sans-serif" font-size="13" fill="#6B6B6B">김호연  |  나무옆의자  |  2021</text>
+  <rect x="900" y="484" width="84" height="28" rx="14" fill="#FFF8E0" stroke="#FFE88A" stroke-width="1"/>
+  <text x="942" y="503" font-family="sans-serif" font-size="12" fill="#9A6A00" text-anchor="middle" font-weight="500">읽고 싶음</text>
+  <rect x="1116" y="484" width="60" height="24" rx="4" fill="#FFF3E8" stroke="#FFD5A8" stroke-width="1"/>
+  <text x="1146" y="501" font-family="sans-serif" font-size="11" fill="#D07020" text-anchor="middle">Yes24</text>
+
+  <!-- List Item 4 -->
+  <rect x="40" y="576" width="1200" height="100" rx="10" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+  <rect x="60" y="592" width="64" height="68" rx="4" fill="#E8E8E8"/>
+  <line x1="60" y1="592" x2="124" y2="660" stroke="#C8C8C8" stroke-width="1"/>
+  <line x1="124" y1="592" x2="60" y2="660" stroke="#C8C8C8" stroke-width="1"/>
+  <text x="144" y="614" font-family="sans-serif" font-size="16" font-weight="600" fill="#1A1A1A">아몬드</text>
+  <text x="144" y="634" font-family="sans-serif" font-size="13" fill="#6B6B6B">손원평  |  창비  |  2017</text>
+  <rect x="900" y="596" width="84" height="28" rx="14" fill="#FFF8E0" stroke="#FFE88A" stroke-width="1"/>
+  <text x="942" y="615" font-family="sans-serif" font-size="12" fill="#9A6A00" text-anchor="middle" font-weight="500">읽고 싶음</text>
+  <text x="1116" y="613" font-family="sans-serif" font-size="13" fill="#C8C8C8">—</text>
+
+  <!-- Screen Label -->
+  <text x="40" y="878" font-family="sans-serif" font-size="12" fill="#AAAAAA">02 / 서재 — 리스트뷰</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg width="1280" height="960" viewBox="0 0 1280 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1280" height="960" fill="#F4F6F8"/>
+
+  <!-- Nav Bar -->
+  <rect width="1280" height="60" fill="#1A1A1A"/>
+  <text x="78" y="37" font-family="sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">헤나서가</text>
+  <text x="548" y="37" font-family="sans-serif" font-size="14" fill="#FFFFFF" font-weight="600">서재</text>
+  <text x="604" y="37" font-family="sans-serif" font-size="14" fill="#888888">독서모임</text>
+  <text x="700" y="37" font-family="sans-serif" font-size="14" fill="#888888">통계</text>
+  <circle cx="1220" cy="30" r="18" fill="#444444"/>
+
+  <!-- Breadcrumb -->
+  <text x="40" y="96" font-family="sans-serif" font-size="13" fill="#3355EE">← 서재로 돌아가기</text>
+
+  <!-- Left Column: Book Info -->
+  <rect x="40" y="120" width="240" height="320" rx="6" fill="#E8E8E8"/>
+  <line x1="40" y1="120" x2="280" y2="440" stroke="#C8C8C8" stroke-width="1"/>
+  <line x1="280" y1="120" x2="40" y2="440" stroke="#C8C8C8" stroke-width="1"/>
+
+  <!-- Status button -->
+  <rect x="40" y="452" width="160" height="40" rx="8" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.5"/>
+  <text x="112" y="477" font-family="sans-serif" font-size="14" fill="#1A1A1A" text-anchor="middle">읽는 중  ▼</text>
+
+  <!-- Right Column: Info + Review -->
+  <text x="320" y="148" font-family="sans-serif" font-size="26" font-weight="700" fill="#1A1A1A">채식주의자</text>
+  <text x="320" y="176" font-family="sans-serif" font-size="15" fill="#6B6B6B">한강  |  창비  |  2007.10</text>
+  <text x="320" y="198" font-family="sans-serif" font-size="13" fill="#9A9A9A">ISBN: 9788936434120</text>
+
+  <!-- Purchase store tag -->
+  <rect x="320" y="212" width="60" height="24" rx="4" fill="#FFF3E8" stroke="#FFD5A8" stroke-width="1"/>
+  <text x="350" y="229" font-family="sans-serif" font-size="11" fill="#D07020" text-anchor="middle">알라딘</text>
+  <text x="390" y="229" font-family="sans-serif" font-size="12" fill="#3355EE">구매처 변경</text>
+
+  <!-- Book description -->
+  <text x="320" y="260" font-family="sans-serif" font-size="13" font-weight="600" fill="#1A1A1A">책 소개</text>
+  <text x="320" y="280" font-family="sans-serif" font-size="13" fill="#6B6B6B">2004년 이상문학상 수상 단편 「채식주의자」를 포함한 연작 소설.</text>
+  <text x="320" y="298" font-family="sans-serif" font-size="13" fill="#6B6B6B">한 여자가 꿈을 꾼 뒤 육식을 거부하면서 시작되는 이야기.</text>
+
+  <!-- Divider -->
+  <line x1="320" y1="328" x2="1240" y2="328" stroke="#E8E8E8" stroke-width="1"/>
+
+  <!-- Review Section Header -->
+  <text x="320" y="358" font-family="sans-serif" font-size="17" font-weight="700" fill="#1A1A1A">내 리뷰</text>
+
+  <!-- Star Rating -->
+  <text x="320" y="394" font-family="sans-serif" font-size="14" font-weight="500" fill="#6B6B6B">별점</text>
+  <text x="440" y="398" font-family="sans-serif" font-size="28" fill="#F0C040">★★★★</text>
+  <text x="552" y="398" font-family="sans-serif" font-size="28" fill="#DDDDDD">★</text>
+
+  <!-- One-liner -->
+  <text x="320" y="432" font-family="sans-serif" font-size="14" font-weight="500" fill="#6B6B6B">한줄평</text>
+  <rect x="440" y="412" width="760" height="44" rx="8" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1.5"/>
+  <text x="456" y="439" font-family="sans-serif" font-size="14" fill="#1A1A1A">읽는 내내 불편하면서도 눈을 뗄 수 없었다</text>
+
+  <!-- Full Review -->
+  <text x="320" y="488" font-family="sans-serif" font-size="14" font-weight="500" fill="#6B6B6B">리뷰</text>
+  <rect x="440" y="470" width="760" height="160" rx="8" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1.5"/>
+  <text x="456" y="498" font-family="sans-serif" font-size="14" fill="#AAAAAA">리뷰를 작성하거나 AI 도움을 받아보세요</text>
+
+  <!-- AI Review Button -->
+  <rect x="440" y="644" width="220" height="44" rx="8" fill="#F8F4FF" stroke="#D0B8FF" stroke-width="1.5"/>
+  <text x="550" y="671" font-family="sans-serif" font-size="14" fill="#7733CC" text-anchor="middle" font-weight="500">✦ AI 리뷰 작성 도움받기</text>
+
+  <!-- Divider -->
+  <line x1="320" y1="708" x2="1240" y2="708" stroke="#E8E8E8" stroke-width="1"/>
+
+  <!-- Visibility -->
+  <text x="320" y="740" font-family="sans-serif" font-size="14" font-weight="500" fill="#6B6B6B">공개 범위</text>
+  <circle cx="443" cy="735" r="7" fill="#1A1A1A"/>
+  <text x="455" y="740" font-family="sans-serif" font-size="14" fill="#1A1A1A">나만 보기</text>
+  <circle cx="551" cy="735" r="7" fill="none" stroke="#D0D0D0" stroke-width="2"/>
+  <text x="563" y="740" font-family="sans-serif" font-size="14" fill="#6B6B6B">모임에 공개</text>
+  <circle cx="671" cy="735" r="7" fill="none" stroke="#D0D0D0" stroke-width="2"/>
+  <text x="683" y="740" font-family="sans-serif" font-size="14" fill="#6B6B6B">전체 공개</text>
+
+  <!-- Save + Cancel Buttons -->
+  <rect x="440" y="764" width="200" height="48" rx="10" fill="#1A1A1A"/>
+  <text x="540" y="793" font-family="sans-serif" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="600">저장하기</text>
+  <rect x="652" y="764" width="120" height="48" rx="10" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.5"/>
+  <text x="712" y="793" font-family="sans-serif" font-size="15" fill="#6B6B6B" text-anchor="middle">취소</text>
+
+  <!-- Screen Label -->
+  <text x="40" y="938" font-family="sans-serif" font-size="12" fill="#AAAAAA">06 / 도서 상세 / 리뷰 작성</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg width="1280" height="832" viewBox="0 0 1280 832" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1280" height="832" fill="#F4F6F8"/>
+
+  <!-- Card -->
+  <rect x="430" y="96" width="420" height="640" rx="12" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+
+  <!-- Logo -->
+  <rect x="598" y="136" width="48" height="48" rx="8" fill="#1A1A1A"/>
+  <text x="622" y="167" font-family="sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text>
+  <text x="640" y="212" font-family="sans-serif" font-size="22" font-weight="700" fill="#1A1A1A" text-anchor="middle">헤나서가</text>
+  <text x="640" y="238" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">국내 서점 연동으로 내 책장을 그대로 옮기고,</text>
+  <text x="640" y="256" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">독서모임도 함께 관리하세요</text>
+
+  <!-- Google Button -->
+  <rect x="470" y="280" width="340" height="48" rx="8" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1.5"/>
+  <rect x="487" y="296" width="16" height="16" rx="2" fill="#4285F4"/>
+  <text x="516" y="309" font-family="sans-serif" font-size="14" fill="#3C4043" font-weight="500">구글로 시작하기</text>
+
+  <!-- Kakao Button -->
+  <rect x="470" y="340" width="340" height="48" rx="8" fill="#FEE500"/>
+  <rect x="487" y="356" width="16" height="16" rx="3" fill="#3C1E1E"/>
+  <text x="516" y="369" font-family="sans-serif" font-size="14" fill="#3C1E1E" font-weight="500">카카오로 시작하기</text>
+
+  <!-- Divider -->
+  <line x1="470" y1="416" x2="600" y2="416" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="640" y="420" font-family="sans-serif" font-size="12" fill="#9A9A9A" text-anchor="middle">또는 이메일로</text>
+  <line x1="680" y1="416" x2="810" y2="416" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- Email Input -->
+  <rect x="470" y="436" width="340" height="48" rx="8" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1.5"/>
+  <text x="490" y="465" font-family="sans-serif" font-size="14" fill="#BBBBBB">이메일 주소</text>
+
+  <!-- Password Input -->
+  <rect x="470" y="496" width="340" height="48" rx="8" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1.5"/>
+  <text x="490" y="525" font-family="sans-serif" font-size="14" fill="#BBBBBB">비밀번호</text>
+
+  <!-- Login Button -->
+  <rect x="470" y="560" width="340" height="48" rx="8" fill="#1A1A1A"/>
+  <text x="640" y="590" font-family="sans-serif" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="600">로그인</text>
+
+  <!-- Footer Links -->
+  <text x="580" y="636" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">회원가입</text>
+  <text x="640" y="636" font-family="sans-serif" font-size="13" fill="#D0D0D0" text-anchor="middle">|</text>
+  <text x="700" y="636" font-family="sans-serif" font-size="13" fill="#6B6B6B" text-anchor="middle">비밀번호 찾기</text>
+
+  <!-- Screen Label -->
+  <text x="40" y="810" font-family="sans-serif" font-size="12" fill="#AAAAAA">01 / 로그인</text>
+</svg>

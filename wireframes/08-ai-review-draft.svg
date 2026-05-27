@@ -1,0 +1,50 @@
+<svg width="1280" height="900" viewBox="0 0 1280 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background (dimmed) -->
+  <rect width="1280" height="900" fill="#F4F6F8"/>
+  <rect width="1280" height="60" fill="#1A1A1A"/>
+  <text x="78" y="37" font-family="sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">헤나서가</text>
+  <rect width="1280" height="900" fill="#000000" opacity="0.48"/>
+
+  <!-- Modal -->
+  <rect x="340" y="200" width="600" height="460" rx="14" fill="#FFFFFF"/>
+
+  <!-- Modal Header -->
+  <rect x="340" y="200" width="600" height="64" rx="14" fill="#F8F4FF"/>
+  <rect x="340" y="228" width="600" height="36" fill="#F8F4FF"/>
+  <text x="380" y="236" font-family="sans-serif" font-size="18" font-weight="700" fill="#5B2EBB">✦  AI가 생성한 리뷰 초안</text>
+  <text x="380" y="256" font-family="sans-serif" font-size="13" fill="#8855CC">채식주의자 · 한강</text>
+  <rect x="906" y="210" width="28" height="28" rx="6" fill="#EEE0FF"/>
+  <line x1="913" y1="217" x2="927" y2="231" stroke="#8855CC" stroke-width="2"/>
+  <line x1="927" y1="217" x2="913" y2="231" stroke="#8855CC" stroke-width="2"/>
+
+  <!-- Divider -->
+  <line x1="340" y1="264" x2="940" y2="264" stroke="#EDD8FF" stroke-width="1"/>
+
+  <!-- Generated Draft Text Box -->
+  <rect x="380" y="284" width="520" height="220" rx="10" fill="#FAFAFA" stroke="#E2E2E2" stroke-width="1"/>
+  <!-- Purple left accent bar -->
+  <rect x="380" y="284" width="4" height="220" rx="2" fill="#7733CC"/>
+
+  <text x="400" y="314" font-family="sans-serif" font-size="14" fill="#1A1A1A">영혜가 어느 날 꿈을 꾼 뒤 고기를 끊기로 결심하는</text>
+  <text x="400" y="336" font-family="sans-serif" font-size="14" fill="#1A1A1A">장면은 단순한 식이 변화가 아니라 한 인간의 내면</text>
+  <text x="400" y="358" font-family="sans-serif" font-size="14" fill="#1A1A1A">깊숙한 저항을 담아낸다. 읽는 내내 불편함과 공감이</text>
+  <text x="400" y="380" font-family="sans-serif" font-size="14" fill="#1A1A1A">교차했지만, 그 불편함이야말로 이 소설의 핵심이다.</text>
+  <text x="400" y="402" font-family="sans-serif" font-size="14" fill="#1A1A1A">사회가 정해놓은 기준을 거부할 때 치르는 대가를</text>
+  <text x="400" y="424" font-family="sans-serif" font-size="14" fill="#1A1A1A">담담하게 그려낸 한강만의 작품이다.</text>
+  <text x="400" y="460" font-family="sans-serif" font-size="12" fill="#9A9A9A">AI가 생성한 초안입니다. 자유롭게 수정하세요.</text>
+
+  <!-- Divider -->
+  <line x1="340" y1="524" x2="940" y2="524" stroke="#F0F0F0" stroke-width="1"/>
+
+  <!-- Action Buttons -->
+  <rect x="380" y="544" width="180" height="48" rx="10" fill="#FFFFFF" stroke="#D0B8FF" stroke-width="1.5"/>
+  <text x="470" y="573" font-family="sans-serif" font-size="14" fill="#7733CC" text-anchor="middle" font-weight="500">← 다시 작성</text>
+
+  <rect x="572" y="544" width="328" height="48" rx="10" fill="#7733CC"/>
+  <text x="736" y="573" font-family="sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="600">리뷰에 적용하기  →</text>
+
+  <text x="640" y="626" font-family="sans-serif" font-size="12" fill="#9A9A9A" text-anchor="middle">적용 후 리뷰 칸에서 직접 편집할 수 있어요</text>
+
+  <!-- Screen Label -->
+  <text x="40" y="878" font-family="sans-serif" font-size="12" fill="#888888">08 / AI 리뷰 보조 — 초안 결과</text>
+</svg>
